@@ -1,0 +1,223 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Modern Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-tasks"></i>
+                        <h1>TaskFlow</h1>
+                    </div>
+                    <div class="header-actions">
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div id="user-menu" class="user-menu hidden">
+                            <span id="user-name"></span>
+                            <button id="logout-btn" class="btn btn-logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Authentication Section -->
+                <section id="auth-section" class="auth-section">
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <button id="login-tab" class="auth-tab active">Login</button>
+                            <button id="register-tab" class="auth-tab">Register</button>
+                        </div>
+                        
+                        <!-- Login Form -->
+                        <form id="login-form" class="auth-form active">
+                            <h2>Welcome Back</h2>
+                            <div class="form-group">
+                                <label for="login-username">Username</label>
+                                <input type="text" id="login-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                        
+                        <!-- Register Form -->
+                        <form id="register-form" class="auth-form">
+                            <h2>Create Account</h2>
+                            <div class="form-group">
+                                <label for="register-username">Username</label>
+                                <input type="text" id="register-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- App Section -->
+                <section id="app-section" class="app-section hidden">
+                    <!-- Dashboard -->
+                    <div id="dashboard" class="dashboard">
+                        <h2>Dashboard</h2>
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-list-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="total-tasks">0</h3>
+                                    <p>Total Tasks</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="pending-tasks">0</h3>
+                                    <p>Pending Tasks</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="completed-tasks">0</h3>
+                                    <p>Completed Tasks</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-charts">
+                            <div class="chart-container">
+                                <h3>Tasks by Category</h3>
+                                <div id="category-chart" class="chart"></div>
+                            </div>
+                            <div class="upcoming-deadlines">
+                                <h3>Upcoming Deadlines</h3>
+                                <div id="upcoming-deadlines-list" class="deadline-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Management -->
+                    <div class="task-management">
+                        <div class="task-header">
+                            <h2>My Tasks</h2>
+                            <button id="add-task-btn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+
+                        <!-- Task Filters -->
+                        <div class="task-filters">
+                            <div class="filter-group">
+                                <label for="filter-category">Category:</label>
+                                <select id="filter-category">
+                                    <option value="all">All Categories</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-status">Status:</label>
+                                <select id="filter-status">
+                                    <option value="all">All Tasks</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-sort">Sort by:</label>
+                                <select id="filter-sort">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="deadline">Deadline</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Task List -->
+                        <div id="task-list" class="task-list"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Task Modal -->
+        <div id="task-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add New Task</h3>
+                    <button class="modal-close" id="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <div class="form-group">
+                        <label for="task-title">Title</label>
+                        <input type="text" id="task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="General">General</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-deadline">Deadline</label>
+                        <input type="datetime-local" id="task-deadline">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Task</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="add-sound" src="static/sounds/add.mp3"></audio>
+    <audio id="complete-sound" src="static/sounds/complete.mp3"></audio>
+    <audio id="delete-sound" src="static/sounds/delete.mp3"></audio>
+
+    <script src="static/app.js"></script>
+</body>
+</html>
